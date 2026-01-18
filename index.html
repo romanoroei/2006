@@ -310,6 +310,21 @@
                 </a>
             </div>
         </section>
+
+         <!-- Share Section -->
+         <section class="mt-12 text-center border-t border-slate-200 pt-8 max-w-2xl mx-auto">
+            <h4 class="text-xl font-medium text-slate-500 mb-6">מצאתם ערך? שתפו עם אחרים</h4>
+            <div class="flex justify-center gap-4">
+                 <!-- WhatsApp Share -->
+                 <button onclick="shareWhatsApp()" class="w-12 h-12 rounded-full bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all flex items-center justify-center text-xl shadow-sm" title="שתף בווטסאפ">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </button>
+                <!-- Native Share / Copy Link -->
+                <button onclick="sharePage()" class="w-12 h-12 rounded-full bg-brand-primary/10 text-brand-primary hover:bg-brand-primary hover:text-white transition-all flex items-center justify-center text-xl shadow-sm" title="אפשרויות שיתוף נוספות">
+                    <i class="fa-solid fa-share-nodes"></i>
+                </button>
+            </div>
+        </section>
         
     </main>
 
@@ -325,5 +340,36 @@
         </div>
     </footer>
 
+    <!-- Share Script -->
+    <script>
+        async function sharePage() {
+            const shareData = {
+                title: 'רועי רומנו - תחזית ותובנות 2026',
+                text: 'הנה רשימה ממוקדת של אירועים ונקודות מעקב לשנת 2026, וגם נקודות האור החשובות.',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (err) {
+                    console.log('Error sharing:', err);
+                }
+            } else {
+                // Fallback: Copy to clipboard
+                try {
+                    await navigator.clipboard.writeText(window.location.href);
+                    alert('הקישור הועתק ללוח!');
+                } catch (err) {
+                    prompt('העתק את הקישור:', window.location.href);
+                }
+            }
+        }
+        
+        function shareWhatsApp() {
+             const text = 'רועי רומנו - תחזית ותובנות 2026: ' + window.location.href;
+             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+    </script>
 </body>
 </html>
